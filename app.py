@@ -168,11 +168,6 @@ with st.sidebar:
         pass
     secret_key = secret_key or os.getenv("GROQ_API_KEY", "")
     api_key = st.text_input(
-        "Groq API key",
-        value="",
-        type="password",
-        placeholder="Paste your own key if needed",
-        help="Your typed key is kept in this browser session only. It is not saved to the repository.",
     )
     if not api_key:
         api_key = secret_key
