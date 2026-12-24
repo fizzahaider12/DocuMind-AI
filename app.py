@@ -158,30 +158,33 @@ def ask_groq(api_key: str, model: str, question: str, context_items: List[Dict])
 
 # ----------------------------- Sidebar ------------------------------------
 with st.sidebar:
-    st.markdown("## ⚙️ Workspace settings")
+        st.markdown("## ⚙️ Workspace settings")
     st.markdown('<span class="badge">GROQ • OPEN-WEIGHT MODELS</span>', unsafe_allow_html=True)
     st.markdown("### API configuration")
+
     secret_key = ""
 
-try:
-    secret_key = st.secrets.get("GROQ_API_KEY", "")
-except Exception:
-    pass
+    try:
+        secret_key = st.secrets.get("GROQ_API_KEY", "")
+    except Exception:
+        pass
 
-secret_key = secret_key or os.getenv("GROQ_API_KEY", "")
+    secret_key = secret_key or os.getenv("GROQ_API_KEY", "")
 
-api_key = secret_key
+    api_key = secret_key
 
-if not api_key:
-    st.error("Groq API Key is not configured.")
-    st.stop()
-        else:
-            st.caption("Add your own key to start. Create one at console.groq.com.")
+    if not api_key:
+        st.error("Groq API Key is not configured.")
+        st.stop()
+
+    st.caption("Using the app owner's configured key.")
+
     model_name = st.text_input(
         "Model ID",
         value=DEFAULT_MODEL,
         help="Enter a currently supported Groq model ID, e.g. openai/gpt-oss-20b or openai/gpt-oss-120b.",
     )
+
     st.markdown("---")
     st.markdown("### Retrieval settings")
     top_k = st.slider("Chunks to retrieve", 2, 8, 5)
