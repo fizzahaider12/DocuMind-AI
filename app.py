@@ -162,17 +162,19 @@ with st.sidebar:
     st.markdown('<span class="badge">GROQ • OPEN-WEIGHT MODELS</span>', unsafe_allow_html=True)
     st.markdown("### API configuration")
     secret_key = ""
-    try:
-        secret_key = st.secrets.get("GROQ_API_KEY", "")
-    except Exception:
-        pass
-    secret_key = secret_key or os.getenv("GROQ_API_KEY", "")
-    api_key = st.text_input(
-    )
-    if not api_key:
-        api_key = secret_key
-        if secret_key:
-            st.caption("Using the app owner's configured key.")
+
+try:
+    secret_key = st.secrets.get("GROQ_API_KEY", "")
+except Exception:
+    pass
+
+secret_key = secret_key or os.getenv("GROQ_API_KEY", "")
+
+api_key = secret_key
+
+if not api_key:
+    st.error("Groq API Key is not configured.")
+    st.stop()
         else:
             st.caption("Add your own key to start. Create one at console.groq.com.")
     model_name = st.text_input(
